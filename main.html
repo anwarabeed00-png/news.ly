@@ -5,11 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة كل الأخبار - All News</title>
 
-<!-- مكتبات الخريطة الجيوسياسية -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
-
+    <!-- مكتبات الخريطة الجيوسياسية -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
 
     <style>
         :root { 
@@ -39,105 +38,104 @@
         .login-card input { width: 100%; padding: 14px; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); background: #0d1117; color: white; box-sizing: border-box; font-size: 16px; }
         .login-btn { width: 100%; padding: 14px; background: var(--gold); color: #000; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 17px; margin-top: 15px; }
 
-
-
         /* --- الهيدر العلوي --- */
         .nav-bar { 
-           background: var(--card-bg); 
-    border-bottom: 1px solid var(--border); 
-    display: grid; 
-    grid-template-columns: 1fr auto 1fr; 
-    align-items: center; 
-    padding: 0 40px; /* زيادة الطوق الجانبي لمظهر أكثر اتساعاً */
-    height: var(--nav-height); 
-    position: sticky; 
-    top: 35px !important; /* إزاحة الهيدر ليكون أسفل شريط الطقس تماماً */
-    z-index: 9999; 
-    box-sizing: border-box;
+            width: 100vw !important;
+            max-width: 100% !important;
+            height: 90px; 
+            background: linear-gradient(135deg, #073b2a 0%, #0f5c43 40%, #c59b4c 85%, #e6ca83 100%);
+            position: sticky; 
+            top: 35px !important;
+            left: 0;
+            right: 0;
+            margin: 0 !important;
+            z-index: 9999; 
+            display: grid; 
+            grid-template-columns: 1fr auto 1fr; 
+            align-items: center; 
+            padding: 0 40px; 
+            box-sizing: border-box;
+            border-bottom: 3px solid #f3e0aa;
+            box-shadow: 0 4px 30px rgba(15, 92, 67, 0.3);
+            overflow: hidden;
         }
 
-        
-/* المحاذاة جهة اليمين للوجو */
-.right-section { 
-    display: flex; 
-    justify-content: flex-start; 
-    align-items: center; 
-}
+        .right-section { display: flex; justify-content: flex-start; align-items: center; z-index: 3; }
+        .logo-header-box { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+        .logo-header-box svg { width: 42px; height: 42px; }
+        .logo-header-box .brand-en-sub { font-size: 10px; font-weight: bold; margin-top: 4px; letter-spacing: 0.5px; }
 
-/* تنسيق صندوق اللوجو ليكون مدمجاً وأنيقاً */
-.logo-header-box { 
-    display: flex; 
-    flex-direction: column; 
-    align-items: center; 
-    cursor: pointer;
-}
-.logo-header-box svg { 
-    width: 42px; /* تكبير طفيف لجعل تفاصيل الشعار واضحة */
-    height: 42px; 
-}
-.logo-header-box .brand-en-sub { 
-    font-size: 10px; 
-    font-weight: bold; 
-    margin-top: 4px; 
-    letter-spacing: 0.5px;
-}
+        .center-section { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 3; }
+        .main-title { 
+            margin: 0; 
+            font-size: 36px; 
+            font-weight: 900; 
+            display: flex; 
+            gap: 12px; 
+            align-items: center; 
+            user-select: none;
+        }
+        .text-bronze { color: #cd7f32; text-shadow: 0 0 10px rgba(205, 127, 50, 0.4), 0 2px 4px rgba(0,0,0,0.6); }
+        .text-beige { color: #f5f5dc; text-shadow: 0 0 10px rgba(245, 245, 220, 0.4), 0 2px 4px rgba(0,0,0,0.6); }
 
-/* القسم الأوسط: محاذاة العنوان في السنتر تماماً */
-.center-section { 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-}
-.main-title { 
-    margin: 0; 
-    font-size: 26px; /* حجم خط بارز ومناسب للعنوان الرئيسي */
-    font-weight: 800; 
-    display: flex; 
-    gap: 10px; 
-    align-items: center; 
-}
-
-/* القسم الأيسر: دفع عناصر التحكم لجهة اليسار */
-.left-section { 
-    display: flex; 
-    justify-content: flex-end; 
-    align-items: center; 
-    gap: 20px; /* مسافة مريحة بين اسم القسم وزر القائمة */
-}
-
-
-
+        .left-section { display: flex; justify-content: flex-end; align-items: center; gap: 15px; z-index: 3; }
         .active-section-name { 
-    color: var(--gold); 
-    font-size: 15px; 
-    font-weight: bold; 
-    white-space: nowrap; 
-    background: rgba(194, 138, 41, 0.08); /* خلفية خفيفة جداً لإبراز النص */
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid rgba(194, 138, 41, 0.15);
-}
+            color: var(--gold); 
+            font-size: 15px; 
+            font-weight: bold; 
+            white-space: nowrap; 
+            background: rgba(194, 138, 41, 0.08); 
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(194, 138, 41, 0.15);
+        }
 
-/* زر الهامبرغر المطور */
-.menu-toggle { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 6px; 
-    cursor: pointer; 
-    background: none; 
-    border: none; 
-    padding: 8px; 
-    transition: opacity 0.2s;
-}
-.menu-toggle:hover {
-    opacity: 0.8;
-}
-.menu-toggle span { 
-    width: 28px; 
-    height: 3px; 
-    background-color: var(--gold); 
-    border-radius: 2px; 
-}
+        .menu-toggle { display: flex; flex-direction: column; gap: 6px; cursor: pointer; background: none; border: none; padding: 8px; transition: opacity 0.2s; }
+        .menu-toggle:hover { opacity: 0.8; }
+        .menu-toggle span { width: 28px; height: 3px; background-color: #ffe596; border-radius: 2px; }
+
+        .glitter-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                radial-gradient(circle, #fff 1.5px, transparent 1.5px),
+                radial-gradient(circle, #ffe596 1px, transparent 1px),
+                radial-gradient(circle, #fff 2px, transparent 2px);
+            background-size: 60px 60px, 40px 40px, 80px 80px;
+            opacity: 0.3;
+            z-index: 1;
+            animation: glitter-move 6s infinite linear;
+            pointer-events: none;
+        }
+
+        .eid-silhouettes {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 300px;
+            height: 50px;
+            opacity: 0.1;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30" fill="%23ffffff"><path d="M0 30V20l3-3 3 3v10h4V12l4-5 4 5v18h3V5l3-4 3 4v25h5V15l5-4 5 4v15h4V8l2-2 2 2v20h4V0l6 8 6-8v30h5V10l3-3 3 3v20h10v-30Z"/></svg>');
+            background-repeat: repeat-x;
+            background-size: contain;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .corner-star {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            color: #ffffff;
+            font-size: 20px;
+            opacity: 0.9;
+            animation: pulse-star 1.5s infinite alternate;
+            z-index: 2;
+            pointer-events: none;
+        }
 
         .nav-menu { position: fixed; top: var(--nav-height); left: -100%; flex-direction: column; background: var(--card-bg); width: 260px; height: calc(100vh - var(--nav-height)); padding: 20px; transition: 0.4s; border-right: 1px solid var(--border); display: flex; gap: 10px; z-index: 10005 !important; }
         .nav-menu.open { left: 0; }
@@ -147,7 +145,7 @@
         /* --- شريط الأخبار المتحرك --- */
         .ticker-wrap { 
             width: 100%; overflow: hidden; background-color: #1c2128; border-bottom: 2px solid var(--gold); 
-            height: 40px; position: sticky; top: var(--nav-height); z-index: 9990; display: flex; align-items: center; 
+            height: 40px; position: fixed; top: 125px !important; left: 0; z-index: 9990; display: flex; align-items: center; 
         }
         .ticker-label { position: absolute; right: 0; top: 0; bottom: 0; background: var(--gold); color: var(--bg); padding: 0 15px; display: flex; align-items: center; font-weight: bold; z-index: 101; font-size: 14px; }
         .ticker-scroll-area { width: 100%; height: 100%; overflow: hidden; position: relative; }
@@ -160,16 +158,18 @@
         .ticker-country { color: var(--gold); font-weight: bold; margin-left: 8px; }
 
         @keyframes ticker-loop { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
+        @keyframes glitter-move { 0% { background-position: 0 0; } 100% { background-position: 60px 60px; } }
+        @keyframes pulse-star { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.2); opacity: 1; } }
 
-        /* --- البطاقات --- */
-       .content-wrapper { 
-    width: 95%; 
-    max-width: var(--main-width); 
-    margin: 60px auto 20px auto; /* زيادة الهامش العلوي إلى 60px لترك مسافة للشريط الثابت */
-    display: flex; 
-    flex-direction: column; 
-    align-items: center; 
-}
+        /* --- البطاقات والمحتوى --- */
+        .content-wrapper { 
+            width: 95%; 
+            max-width: var(--main-width); 
+            margin: 60px auto 20px auto; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
         .search-box { width: 100%; max-width: var(--main-width); padding: 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: white; font-size: 16px; outline: none; text-align: right; margin-bottom: 25px; box-sizing: border-box; }
         .card { width: 100%; max-width: var(--main-width); background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin-bottom: 25px; border-right: 5px solid var(--gold); position: relative; text-align: right; box-sizing: border-box; display: flex; flex-direction: column; }
         .card p { line-height: 1.8; text-align: justify; color: #b2bac2; margin-top: 15px; margin-bottom: 45px; }
@@ -189,351 +189,90 @@
         .page-section.active { display: block; }
         #loading-sentinel { text-align: center; padding: 20px; color: var(--gold); font-weight: bold; }
 
-   @media (max-width: 768px) {
-    /* 1. ضبط أبعاد البانر وتوزيعه الرأسي */
-    .nav-bar {
-        height: auto !important;
-        padding: 15px 20px;
-        grid-template-columns: 1fr; 
-        gap: 8px;
-    }
-
-    .nav-menu {
-        z-index: 10005 !important;
-    }
-
-    /* 2. توحيد محاذاة الأقسام الثلاثة في السنتر */
-    .right-section, .center-section, .left-section {
-        justify-content: center !important;
-        text-align: center !important;
-    }
-
-    /* 3. تصغير حجم الشعار والعناوين للمحافظة على المساحة */
-    .logo-header-box svg {
-        width: 36px !important;
-        height: 36px !important;
-    }
-    .logo-header-box .brand-en-sub {
-        display: none !important; 
-    }
-    .main-title { 
-        font-size: 22px !important; /* حجم متناسق وموحد بدون تكرار */
-    }
-    .eid-greet-text { 
-        font-size: 14px !important; 
-    }
-    .active-section-name { 
-        display: none !important; 
-    }
-
-    /* 4. إجبار شريط الأخبار على الظهور (رفع الـ z-index وضبط الارتفاع) */
-    .ticker-wrap {
-        position: fixed !important;
-        top: 215px !important; /* القيمة الرقمية الكافية للنزول أسفل الطقس والبانر المتمدد */
-        z-index: 10002 !important; /* رفع طبقته ليكون أعلى من شريط الطقس والبانر تماماً */
-        display: flex !important; /* التأكد من أن عنصره غير مخفي */
-    }
-
-    /* 5. دفع صندوق البحث والبطاقات للأسفل لتبدأ بعد شريط الأخبار */
-    .content-wrapper { 
-        margin: 140px auto 20px auto !important; 
-    }
-}
-
         /* أنيميشن شريط الخريطة */
-@keyframes map-ticker-move {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(100%); }
-}
-#map-ticker-content:hover { animation-play-state: paused; }
-.news-item { display: inline-block; margin-left: 60px; font-size: 14px; }
-.separator { color: var(--border); margin: 0 10px; }
+        @keyframes map-ticker-move { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+        #map-ticker-content:hover { animation-play-state: paused; }
+        .news-item { display: inline-block; margin-left: 60px; font-size: 14px; }
+        .separator { color: var(--border); margin: 0 10px; }
 
-/* أنيميشن نقاط الخريطة التفاعلية */
-.ripple-marker { display: flex; justify-content: center; align-items: center; }
-.ripple-core { width: 6px; height: 6px; border-radius: 50%; position: absolute; }
-.ripple-wave {
-    width: 6px; height: 6px; border-radius: 50%; position: absolute;
-    border: 1px solid; animation: ripple-simple 2s infinite;
-}
-@keyframes ripple-simple { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
+        /* أنيميشن نقاط الخريطة */
+        .ripple-marker { display: flex; justify-content: center; align-items: center; }
+        .ripple-core { width: 6px; height: 6px; border-radius: 50%; position: absolute; }
+        .ripple-wave { width: 6px; height: 6px; border-radius: 50%; position: absolute; border: 1px solid; animation: ripple-simple 2s infinite; }
+        @keyframes ripple-simple { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
 
-.important-dot { display: flex; justify-content: center; align-items: center; }
-.dot-core {
-    width: 9px; height: 9px; border-radius: 50%;
-    position: absolute; z-index: 10; border: 1.5px solid #fff; 
-    box-shadow: 0 0 8px rgba(255,255,255,0.5);
-}
-.white-flash {
-    width: 10px; height: 10px; border-radius: 50%;
-    position: absolute; z-index: 9; 
-    background: #ffffff; 
-    filter: blur(3px);
-    animation: white-flash-anim 1s infinite alternate;
-}
-@keyframes white-flash-anim { 0% { transform: scale(1); opacity: 0.2; } 100% { transform: scale(3.5); opacity: 0.7; } }
+        .important-dot { display: flex; justify-content: center; align-items: center; }
+        .dot-core { width: 9px; height: 9px; border-radius: 50%; position: absolute; z-index: 10; border: 1.5px solid #fff; box-shadow: 0 0 8px rgba(255,255,255,0.5); }
+        .white-flash { width: 10px; height: 10px; border-radius: 50%; position: absolute; z-index: 9; background: #ffffff; filter: blur(3px); animation: white-flash-anim 1s infinite alternate; }
+        @keyframes white-flash-anim { 0% { transform: scale(0.2); opacity: 0.2; } 100% { transform: scale(3.5); opacity: 0.7; } }
 
-/* تنسيق النوافذ المنبثقة داخل الخريطة لتناسب ثيم الموقع */
-.leaflet-popup-content-wrapper { background: var(--card-bg) !important; color: #fff !important; border: 1px solid var(--border) !important; border-radius: 8px !important; }
-.leaflet-popup-tip { background: var(--card-bg) !important; border: 1px solid var(--border) !important; }
-.popup-container { padding: 5px; text-align: right; min-width: 160px; line-height: 1.6; direction: rtl; }
-.popup-title { font-weight: bold; font-size: 15px; border-bottom: 1px solid var(--border); margin-bottom: 6px; display: block; padding-bottom: 4px; }
-.popup-row { font-size: 13px; color: #c9d1d9; }
+        /* نوافذ الخريطة المنبثقة */
+        .leaflet-popup-content-wrapper { background: var(--card-bg) !important; color: #fff !important; border: 1px solid var(--border) !important; border-radius: 8px !important; }
+        .leaflet-popup-tip { background: var(--card-bg) !important; border: 1px solid var(--border) !important; }
+        .popup-container { padding: 5px; text-align: right; min-width: 160px; line-height: 1.6; direction: rtl; }
+        .popup-title { font-weight: bold; font-size: 15px; border-bottom: 1px solid var(--border); margin-bottom: 6px; display: block; padding-bottom: 4px; }
+        .popup-row { font-size: 13px; color: #c9d1d9; }
 
-/* تنسيق شريط الطقس */
-.weather-ticker {
-    background-color: var(--bg); /* نفس خلفية الموقع */
-    color: var(--gold); /* اللون الذهبي الخاص بك */
-    height: 35px; /* ارتفاع نحيف وناعم */
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-    position: sticky;
-    top: 0;
-    z-index: 10001; /* أعلى من كل العناصر */
-}
+        /* شريط الطقس */
+        .weather-ticker {
+            background-color: var(--bg);
+            color: var(--gold);
+            height: 35px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            position: sticky;
+            top: 0;
+            z-index: 10001;
+            direction: ltr;
+        }
 
-/* تعديل الهيدر الحالي ليكون تحت شريط الطقس */
-/* --- الهيدر العلوي المطور: ثيم العيد --- */
-/* --- الهيدر العلوي المطور: ثيم العيد --- */
-.nav-bar { 
-    width: 100vw !important; /* إجبار البانر على أخذ كامل عرض شاشة العرض الفعلي */
-    max-width: 100% !important; /* منع خروج أو تشوه الحواف نهائياً */
-    height: 90px; 
-    background: linear-gradient(135deg, #073b2a 0%, #0f5c43 40%, #c59b4c 85%, #e6ca83 100%);
-    position: sticky; 
-    top: 35px !important; /* أسفل شريط الطقس */
-    left: 0;
-    right: 0;
-    margin: 0 !important; /* تصفير الهوامش لضمان المحاذاة الكاملة */
-    z-index: 9999; 
-    display: grid; 
-    grid-template-columns: 1fr auto 1fr; 
-    align-items: center; 
-    padding: 0 40px; 
-    box-sizing: border-box; /* احتساب الـ padding من الداخل لتجنب التمدد الزائد */
-    border-bottom: 3px solid #f3e0aa;
-    box-shadow: 0 4px 30px rgba(15, 92, 67, 0.3);
-    overflow: hidden;
-}
+        .weather-track {
+            display: flex;
+            width: max-content;
+            animation: scrollWeather 40s linear infinite;
+        }
 
-/* طبقة الغليتر واللمعان الديناميكية */
-.glitter-layer {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    background-image: 
-        radial-gradient(circle, #fff 1.5px, transparent 1.5px),
-        radial-gradient(circle, #ffe596 1px, transparent 1px),
-        radial-gradient(circle, #fff 2px, transparent 2px);
-    background-size: 60px 60px, 40px 40px, 80px 80px;
-    opacity: 0.3;
-    z-index: 1;
-    animation: glitter-move 6s infinite linear;
-    pointer-events: none; /* لمنع حجب النقرات عن الأزرار */
-}
+        @keyframes scrollWeather {
+            100% { transform: translateX(0%); }
+            0% { transform: translateX(-50%); } 
+        }
 
-/* ظلال المساجد الخلفية */
-.eid-silhouettes {
-    position: absolute;
-    bottom: 0;
-    left: 5%;
-    width: 300px;
-    height: 50px;
-    opacity: 0.1;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30" fill="%23ffffff"><path d="M0 30V20l3-3 3 3v10h4V12l4-5 4 5v18h3V5l3-4 3 4v25h5V15l5-4 5 4v15h4V8l2-2 2 2v20h4V0l6 8 6-8v30h5V10l3-3 3 3v20h10v-30Z"/></svg>');
-    background-repeat: repeat-x;
-    background-size: contain;
-    z-index: 1;
-    pointer-events: none;
-}
+        .weather-city-item {
+            padding: 0 40px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-/* النجمة المضيئة النابضة */
-.corner-star {
-    position: absolute;
-    bottom: 15px;
-    left: 20px;
-    color: #ffffff;
-    font-size: 20px;
-    opacity: 0.9;
-    animation: pulse-star 1.5s infinite alternate;
-    z-index: 2;
-    pointer-events: none;
-}
+        .weather-ticker:hover .weather-track {
+            animation-play-state: paused;
+        }
 
-/* --- محاذاة عناصر التحكم داخل شبكة الهيدر --- */
-.right-section { display: flex; justify-content: flex-start; align-items: center; z-index: 3; }
-.center-section { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 3; }
-.left-section { display: flex; justify-content: flex-end; align-items: center; gap: 15px; z-index: 3; }
-
-/* --- التنسيقات النصية لعنوان المعايدة --- */
-.main-title {
-    font-size: 36px;
-    font-weight: 900;
-    margin: 0 0 5px 0;
-    padding: 0;
-    letter-spacing: -1px;
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    user-select: none;
-}
-.text-bronze {
-    color: #cd7f32; 
-    text-shadow: 0 0 10px rgba(205, 127, 50, 0.4), 0 2px 4px rgba(0,0,0,0.6);
-}
-.text-beige {
-    color: #f5f5dc; 
-    text-shadow: 0 0 10px rgba(245, 245, 220, 0.4), 0 2px 4px rgba(0,0,0,0.6);
-}
-
-.eid-greet-text {
-    color: #ffffff;
-    font-size: 18px;
-    margin: 0;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-}
-.eid-greet-text span {
-    color: #ffe596;
-    font-weight: bold;
-}
-
-/* تحديث لون زر القائمة الجانبية ليتناسق مع الذهب الفاتح */
-.menu-toggle span { background-color: #ffe596; }
-
-/* أنيميشن تحريك اللمعان والنبض */
-@keyframes glitter-move {
-    0% { background-position: 0 0; }
-    100% { background-position: 60px 60px; }
-}
-@keyframes pulse-star {
-    0% { transform: scale(0.8); opacity: 0.5; }
-    100% { transform: scale(1.2); opacity: 1; }
-}
-
-/* --- التجاوب مع الجوال والخرائط لشاشات العرض المحمولة --- */
-@media (max-width: 768px) {
-    /* 1. الحفاظ على أبعاد البانر ثابتة وأفقية بنسبة 100% ومنع التمدد الرأسي */
-    .nav-bar {
-        width: 100vw !important;
-        max-width: 100% !important;
-        height: 90px !important; /* تثبيت الارتفاع ليتطابق مع الكمبيوتر */
-        padding: 0 15px !important; /* تقليل المساحة الجانبية لتناسب الشاشات الضيقة */
-        
-        /* الحفاظ الصارم على توزيع الأعمدة الثلاثة لمنع العناصر من السقوط للمنتصف */
-        display: grid !important;
-        grid-template-columns: 1fr auto 1fr !important; 
-        gap: 0 !important;
-    }
-
-    /* 2. ضمان بقاء عناصر التحكم محاذية لأطراف الشاشة بدقة */
-    .right-section {
-        justify-content: flex-start !important;
-        text-align: right !important;
-    }
-    .center-section {
-        justify-content: center !important;
-        text-align: center !important;
-    }
-    .left-section {
-        justify-content: flex-end !important;
-        text-align: left !important;
-        gap: 10px !important; /* مسافة ناعمة بجانب الزر */
-    }
-
-    /* 3. تصغير أحجام الخطوط والعناصر لكي تتناسق أفقياً في مساحة الجوال */
-    .logo-header-box svg {
-        width: 32px !important; /* تصغير اللوجو قليلاً */
-        height: 32px !important;
-    }
-    .logo-header-box .brand-en-sub {
-        display: none !important; /* إخفاء النص الإنجليزي للمحافظة على المساحة */
-    }
-    .main-title { 
-        font-size: 18px !important; /* تصغير "كل الأخبار" لتناسب شاشات الهاتف */
-        gap: 5px !important;
-    }
-    .eid-greet-text { 
-        font-size: 11px !important; /* تصغير نص المعايدة */
-        white-space: nowrap !important; /* منع النص من الانقسام إلى سطرين */
-    }
-    .active-section-name { 
-        display: none !important; /* إخفاء اسم القسم تماماً لترك مساحة لزر الهامبرغر */
-    }
-
-    /* 4. إعادة شريط الأخبار إلى مكانه التلقائي بما أن البانر ثبت ارتفاعه على 90px */
-    .ticker-wrap {
-        position: fixed !important;
-        top: 125px !important; /* 90px البانر + 35px شريط الطقس */
-        z-index: 10002 !important;
-    }
-
-    /* 5. ضبط مسافة الأمان العلوية للبطاقات */
-    .content-wrapper { 
-        margin: 50px auto 20px auto !important; 
-    }
-}
-
-/* تعديل شريط الأخبار الحالي ليكون تحت الهيدر */
-.ticker-wrap { 
-    width: 100%; 
-    overflow: hidden; 
-    background-color: #1c2128; 
-    border-bottom: 2px solid var(--gold); 
-    height: 40px; 
-    
-    position: fixed; /* تحويله إلى fixed ليفك ارتباطه ويتحرك بحرية */
-    top: 125px !important; /* هذه القيمة الافتراضية، قمت بتغييرها اّن إلى 140px أو 135px ليرتفع */
-    left: 0;
-    
-    z-index: 9990; 
-    display: flex; 
-    align-items: center; 
-}
-
-.weather-ticker {
-    background-color: var(--bg);
-    color: var(--gold);
-    height: 35px;
-    display: flex;
-    align-items: center;
-    overflow: hidden; /* إخفاء الأجزاء الخارجة عن الشاشة */
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 10001;
-    direction: ltr; /* لضمان حساب المسافات من اليسار لليمين بدقة */
-}
-
-.weather-track {
-    display: flex;
-    width: max-content; /* هام جداً: يجعل عرض الحاوية مساوياً لطول النص الفعلي */
-    animation: scrollWeather 40s linear infinite; /* سرعة هادئة */
-}
-
-@keyframes scrollWeather {
-    /* التحريك من البداية (0) إلى منتصف المحتوى المكرر بالضبط */
-    100% { transform: translateX(0%); }
-    0% { transform: translateX(-50%); } 
-}
-
-.weather-city-item {
-    padding: 0 40px; /* مسافة ثابتة بين المدن لضمان التباعد */
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-/* توقف الشريط عند وقوف الماوس (Hover) */
-.weather-ticker:hover .weather-track {
-    animation-play-state: paused;
-}
-
+        /* الموبايل */
+        @media (max-width: 768px) {
+            .nav-bar {
+                width: 100vw !important;
+                max-width: 100% !important;
+                height: 90px !important;
+                padding: 0 15px !important;
+                display: grid !important;
+                grid-template-columns: 1fr auto 1fr !important; 
+                gap: 0 !important;
+            }
+            .right-section { justify-content: flex-start !important; text-align: right !important; }
+            .center-section { justify-content: center !important; text-align: center !important; }
+            .left-section { justify-content: flex-end !important; text-align: left !important; gap: 10px !important; }
+            .logo-header-box svg { width: 32px !important; height: 32px !important; }
+            .logo-header-box .brand-en-sub { display: none !important; }
+            .main-title { font-size: 18px !important; gap: 5px !important; }
+            .active-section-name { display: none !important; }
+            .ticker-wrap { position: fixed !important; top: 125px !important; z-index: 10002 !important; }
+            .content-wrapper { margin: 50px auto 20px auto !important; }
+        }
     </style>
 </head>
 <body>
@@ -561,19 +300,18 @@
     </div>
 
     <div id="main-content">
-        <!-- شريط طقس المدن الليبية الجديد -->
-<div class="weather-ticker">
-    <div class="weather-track" id="weatherTrack">
-        جاري جلب بيانات الطقس لمدن ليبيا...
-    </div>
-</div>
+        <!-- شريط طقس المدن الليبية -->
+        <div class="weather-ticker">
+            <div class="weather-track" id="weatherTrack">
+                جاري جلب بيانات الطقس لمدن ليبيا...
+            </div>
+        </div>
+
         <header class="nav-bar">
-            <!-- 1. وسوم التأثيرات البصرية -->
             <div class="glitter-layer"></div>
             <div class="eid-silhouettes"></div>
             <div class="corner-star">✦</div>
 
-            <!-- 2. القسم الأيمن -->
             <div class="right-section">
                 <div class="logo-header-box">
                     <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#58a6ff" stroke-width="4"/><path d="M 25 70 Q 50 40 85 45" fill="none" stroke="#c28a29" stroke-width="8" stroke-linecap="round"/></svg>
@@ -581,26 +319,19 @@
                 </div>
             </div>
 
-            <!-- 3. القسم الأوسط -->
             <div class="center-section">
                 <h1 class="main-title">
                     <span class="text-bronze">كل</span> 
                     <span class="text-beige">الأخبار</span>
                 </h1>
-                 <!-- 3. القسم الأوسط 
-                <p class="eid-greet-text">
-                    <span>عيد أضحى مبارك 🌙</span> | عام وأنتم بخير
-                </p> -->
             </div>
 
-            <!-- 4. القسم الأيسر -->
             <div class="left-section">
                 <div id="current-section-display" class="active-section-name">أخبار ليبيا</div>
                 <button class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
             </div>
-        </header> <!-- ⬅️ تم إغلاق الهيدر هنا بشكل منفصل -->
+        </header>
 
-        <!-- ⬇️ قُم بلصق صندوق القائمة هنا بالخارج تماماً ⬇️ -->
         <div class="nav-menu" id="navMenu">
             <button class="nav-btn active" id="libya-btn" onclick="switchNewsTab('libya', 'أخبار ليبيا')">أخبار ليبيا</button>
             <button class="nav-btn" id="intl-btn" onclick="switchNewsTab('intl', 'الأخبار الدولية')">الأخبار الدولية</button>
@@ -610,8 +341,6 @@
             <button class="nav-btn" onclick="switchSection('files-section', this, 'ملفات خاصة')">ملفات خاصة</button>
             <button class="nav-btn" onclick="switchSection('giomap', this, 'الخريطة الجيوسياسية')">الخريطة الجيوسياسية</button>
         </div>
-
-        </header>
 
         <div class="ticker-wrap">
             <div class="ticker-label" id="ticker-label">آخر الأخبار</div>
@@ -630,10 +359,21 @@
             <div id="analysis-section" class="page-section"><div style="padding:50px; text-align:center; color:#8b949e;">قريباً.. تحليل أخباري</div></div>
             <div id="opinions-section" class="page-section"><div style="padding:50px; text-align:center; color:#8b949e;">قريباً.. مقالات وآراء</div></div>
             <div id="files-section" class="page-section"><div style="padding:50px; text-align:center; color:#8b949e;">قريباً.. ملفات خاصة</div></div>
-
-
-            
         </main>
+    </div>
+
+    <!-- قسم الخريطة الجيوسياسية -->
+    <div id="giomap" class="page-section" style="display: none; position: fixed; top: 165px; left: 0; width: 100vw; height: calc(100vh - 165px); z-index: 998; background: #0d1117; box-sizing: border-box; padding: 0; margin: 0;">
+        <div style="width: 100%; height: 100%; display: flex; flex-direction: column; border-right: 5px solid var(--gold); box-sizing: border-box;">
+            
+            <div id="map-news-ticker" style="width: calc(100% - 20px); height: 40px; background: rgba(22, 27, 34, 0.95); border-bottom: 1px solid var(--border); display: flex; align-items: center; overflow: hidden; white-space: nowrap; margin: 10px auto; border-radius: 6px; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                <div id="map-ticker-content" style="display: inline-block; white-space: nowrap; padding-right: 100%; animation: map-ticker-move linear infinite; will-change: transform; color: #fff;">
+                    جاري جلب أحدث البيانات الجيوسياسية...
+                </div>
+            </div>
+
+            <div id="leaflet-map" style="flex-grow: 1; width: 100%; background: #0d1117;"></div>
+        </div>
     </div>
 
     <script>
@@ -648,18 +388,35 @@
         function updateSectionDisplay(name) { document.getElementById('current-section-display').innerText = name; }
 
         function switchSection(sectionId, btn, sectionName) {
+            const mapSection = document.getElementById('giomap');
+            if (mapSection) mapSection.style.display = 'none';
+
             document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
-            btn.classList.add('active'); updateSectionDisplay(sectionName);
+            
+            if (sectionId === 'giomap') {
+                if (mapSection) mapSection.style.display = 'block';
+                initGeoMap();
+                setTimeout(() => {
+                    if (geoMapInstance) geoMapInstance.invalidateSize();
+                }, 250);
+            } else {
+                const target = document.getElementById(sectionId);
+                if (target) target.classList.add('active');
+            }
+
+            btn.classList.add('active'); 
+            updateSectionDisplay(sectionName);
             document.getElementById('navMenu').classList.remove('open');
         }
 
-        // تم تعديل هذه الدالة لتصفير العرض عند كل تبديل
         function switchNewsTab(mode, sectionName) {
+            const mapSection = document.getElementById('giomap');
+            if (mapSection) mapSection.style.display = 'none';
+
             currentMode = mode;
-            currentIndex = 0; // تصفير المؤشر للبدء من أول خبر
-            document.getElementById('archive-container').innerHTML = ""; // مسح البطاقات الحالية فوراً
+            currentIndex = 0;
+            document.getElementById('archive-container').innerHTML = "";
             
             document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
             document.getElementById('news-section').classList.add('active');
@@ -668,10 +425,21 @@
             else document.getElementById('intl-btn').classList.add('active');
             
             updateSectionDisplay(sectionName); 
-            applyFilter(); // سيقوم بتحميل أول 10 بطاقات من البداية
+            applyFilter();
             document.getElementById('navMenu').classList.remove('open');
-            window.scrollTo(0, 0); // العودة لأعلى الصفحة
+            window.scrollTo(0, 0);
         }
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const menuToggle = document.querySelector('.menu-toggle');
+            if (navMenu && navMenu.classList.contains('open')) {
+                if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                    navMenu.classList.remove('open');
+                }
+            }
+        });
 
         async function attemptLogin() {
             const user = document.getElementById('username').value.trim();
@@ -770,215 +538,143 @@
         }
 
         function handleSearch() { 
-            currentIndex = 0; // تصفير عند البحث أيضاً
+            currentIndex = 0;
             applyFilter(); 
         }
 
-        // إعدادات جلب الطقس للمدن الليبية
-const weatherApiKey = "397d303d3f4447ac2304075b6f157a86";
-const libyaCities = ["Tripoli", "Benghazi", "Misrata", "Bayda", "Tobruk", "Sabha"];
+        // الطقس
+        const weatherApiKey = "397d303d3f4447ac2304075b6f157a86";
+        const libyaCities = ["Tripoli", "Benghazi", "Misrata", "Bayda", "Tobruk", "Sabha"];
 
-async function updateLibyaWeather() {
-        try {
-            const track = document.getElementById('weatherTrack');
-            const weatherPromises = libyaCities.map(city => 
-                fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city},LY&appid=${weatherApiKey}&units=metric&lang=ar`)
-                .then(res => res.json())
-            );
+        async function updateLibyaWeather() {
+            try {
+                const track = document.getElementById('weatherTrack');
+                const weatherPromises = libyaCities.map(city => 
+                    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city},LY&appid=${weatherApiKey}&units=metric&lang=ar`)
+                    .then(res => res.json())
+                );
 
-            const results = await Promise.all(weatherPromises);
-            
-            let weatherHTML = results.map(data => {
-                if (data.main) {
-                    return `
-                    <div class="weather-city-item">
-                        <span>🌡️ ${Math.round(data.main.temp)}°م</span>
-                        <span>☁️ ${data.weather[0].description}</span>
-                        <span>📍 ${data.name}</span>
-                    </div>`;
-                }
-                return '';
-            }).join('');
+                const results = await Promise.all(weatherPromises);
+                
+                let weatherHTML = results.map(data => {
+                    if (data.main) {
+                        return `
+                        <div class="weather-city-item">
+                            <span>🌡️ ${Math.round(data.main.temp)}°م</span>
+                            <span>☁️ ${data.weather[0].description}</span>
+                            <span>📍 ${data.name}</span>
+                        </div>`;
+                    }
+                    return '';
+                }).join('');
 
-            track.innerHTML = weatherHTML + weatherHTML;
-            
-        } catch (error) {
-            console.error("تعذر جلب بيانات الطقس عند الإقلاع");
+                track.innerHTML = weatherHTML + weatherHTML;
+            } catch (error) {
+                console.error("تعذر جلب بيانات الطقس عند الإقلاع");
+            }
         }
-    }
 
-// تشغيل الوظيفة فوراً عند فتح المنصة
-updateLibyaWeather();
+        updateLibyaWeather();
 
-// تحديث البيانات تلقائياً كل 5 ثوانٍ كما طلبت
-// setInterval(updateLibyaWeather, 5000);
+        // الخريطة الجيوسياسية المجانية بدون API Key
+        let geoMapInstance = null;
+        const GEO_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQuJTi1AS4y4r42nuYtXMtkPOJ2m0oCN58LEeM191fuur_ATlkufcp69HmHSPkAWiiixWlLCMJo-kkq/pub?output=csv';
 
-// متغيرات الخريطة الجيوسياسية
-let geoMapInstance = null;
-const GEO_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQuJTi1AS4y4r42nuYtXMtkPOJ2m0oCN58LEeM191fuur_ATlkufcp69HmHSPkAWiiixWlLCMJo-kkq/pub?output=csv';
+        function initGeoMap() {
+            if (geoMapInstance) {
+                setTimeout(() => geoMapInstance.invalidateSize(), 100);
+                return;
+            }
 
-function initGeoMap() {
-    // بناء الخريطة مرة واحدة فقط لمنع الأخطاء البرمجية
-    if (geoMapInstance) {
-        setTimeout(() => geoMapInstance.invalidateSize(), 100);
-        return;
-    }
+            geoMapInstance = L.map('leaflet-map', { zoomControl: true }).setView([20, 0], 2);
 
-    geoMapInstance = L.map('leaflet-map', { zoomControl: true }).setView([20, 0], 2);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(geoMapInstance);
+            // استخدام مزود خرائط داكن مجاني تماماً وبدون أي مفتاح API
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                maxZoom: 16
+            }).addTo(geoMapInstance);
 
-    Papa.parse(GEO_CSV_URL, {
-        download: true,
-        header: true,
-        complete: function(results) {
-            const data = results.data.filter(r => r.cord && r.date);
-            
-            const parseDate = (str) => {
-                const p = str.split(/[\/-]/);
-                return new Date(p[2], p[1]-1, p[0]);
-            };
-            
-            const sortedData = [...data].sort((a, b) => parseDate(b.date) - parseDate(a.date));
-            const latestDateStr = sortedData.length > 0 ? sortedData[0].date : null;
+            Papa.parse(GEO_CSV_URL, {
+                download: true,
+                header: true,
+                complete: function(results) {
+                    const data = results.data.filter(r => r.cord && r.date);
+                    
+                    const parseDate = (str) => {
+                        const p = str.split(/[\/-]/);
+                        return new Date(p[2], p[1]-1, p[0]);
+                    };
+                    
+                    const sortedData = [...data].sort((a, b) => parseDate(b.date) - parseDate(a.date));
+                    const latestDateStr = sortedData.length > 0 ? sortedData[0].date : null;
 
-            const markers = L.featureGroup();
-            const focusGroup = L.featureGroup();
-            let tickerContentHtml = "";
+                    const markers = L.featureGroup();
+                    const focusGroup = L.featureGroup();
+                    let tickerContentHtml = "";
 
-            data.forEach(row => {
-                const coords = row.cord.split(',');
-                if (coords.length === 2) {
-                    let lat = parseFloat(coords[0].trim());
-                    let lng = parseFloat(coords[1].trim());
+                    data.forEach(row => {
+                        const coords = row.cord.split(',');
+                        if (coords.length === 2) {
+                            let lat = parseFloat(coords[0].trim());
+                            let lng = parseFloat(coords[1].trim());
 
-                    if (!isNaN(lat) && !isNaN(lng)) {
-                        const isImportant = (row.date === latestDateStr);
-                        const color = row.color || 'cyan';
+                            if (!isNaN(lat) && !isNaN(lng)) {
+                                const isImportant = (row.date === latestDateStr);
+                                const color = row.color || 'cyan';
 
-                        if (isImportant) {
-                            tickerContentHtml += `
-                                <span class="news-item">
-                                    <b style="color:${color}">${row.sitename}</b> 
-                                    <span class="separator">|</span> 
-                                    <span>${row['at-type']}</span> 
-                                    <span class="separator">|</span> 
-                                    <span style="color:#00ffcc">${row.time}</span>
-                                </span>`;
+                                if (isImportant) {
+                                    tickerContentHtml += `
+                                        <span class="news-item">
+                                            <b style="color:${color}">${row.sitename}</b> 
+                                            <span class="separator">|</span> 
+                                            <span>${row['at-type']}</span> 
+                                            <span class="separator">|</span> 
+                                            <span style="color:#00ffcc">${row.time}</span>
+                                        </span>`;
+                                }
+
+                                const icon = L.divIcon({
+                                    className: isImportant ? 'important-dot' : 'ripple-marker',
+                                    html: isImportant ? 
+                                        `<div class="white-flash"></div><div class="dot-core" style="background-color:${color}"></div>` :
+                                        `<div class="ripple-wave" style="border-color:${color}"></div><div class="ripple-core" style="background-color:${color}"></div>`,
+                                    iconSize: [30, 30],
+                                    iconAnchor: [15, 15]
+                                });
+
+                                const marker = L.marker([lat, lng], { icon: icon, zIndexOffset: isImportant ? 1000 : 0 });
+                                
+                                marker.bindPopup(`
+                                    <div class="popup-container">
+                                        <span class="popup-title" style="color:${color}">${row.sitename}</span>
+                                        <div class="popup-row"><b>النوع:</b> ${row['at-type']}</div>
+                                        <div class="popup-row"><b>التاريخ:</b> ${row.date}</div>
+                                        <div class="popup-row"><b>الوقت:</b> ${row.time}</div>
+                                    </div>
+                                `);
+                                
+                                marker.addTo(markers);
+                                if (isImportant) marker.addTo(focusGroup);
+                            }
                         }
+                    });
 
-                        const icon = L.divIcon({
-                            className: isImportant ? 'important-dot' : 'ripple-marker',
-                            html: isImportant ? 
-                                `<div class="white-flash"></div><div class="dot-core" style="background-color:${color}"></div>` :
-                                `<div class="ripple-wave" style="border-color:${color}"></div><div class="ripple-core" style="background-color:${color}"></div>`,
-                            iconSize: [30, 30],
-                            iconAnchor: [15, 15]
-                        });
-
-                        const marker = L.marker([lat, lng], { icon: icon, zIndexOffset: isImportant ? 1000 : 0 });
-                        
-                        marker.bindPopup(`
-                            <div class="popup-container">
-                                <span class="popup-title" style="color:${color}">${row.sitename}</span>
-                                <div class="popup-row"><b>النوع:</b> ${row['at-type']}</div>
-                                <div class="popup-row"><b>التاريخ:</b> ${row.date}</div>
-                                <div class="popup-row"><b>الوقت:</b> ${row.time}</div>
-                            </div>
-                        `);
-                        
-                        marker.addTo(markers);
-                        if (isImportant) marker.addTo(focusGroup);
+                    markers.addTo(geoMapInstance);
+                    
+                    const tickerEl = document.getElementById('map-ticker-content');
+                    if(tickerContentHtml !== "") {
+                        tickerEl.innerHTML = tickerContentHtml;
+                        const textWidth = tickerEl.scrollWidth;
+                        const duration = textWidth / 50; 
+                        tickerEl.style.animationDuration = Math.max(25, duration) + "s";
+                    }
+                    
+                    if (focusGroup.getLayers().length > 0) {
+                        geoMapInstance.fitBounds(focusGroup.getBounds(), { padding: [50, 50], maxZoom: 5 });
                     }
                 }
             });
-
-            markers.addTo(geoMapInstance);
-            
-            // تحديث شريط الأخبار الخاص بالخريطة
-            const tickerEl = document.getElementById('map-ticker-content');
-            if(tickerContentHtml !== "") {
-                tickerEl.innerHTML = tickerContentHtml;
-                const textWidth = tickerEl.scrollWidth;
-                const duration = textWidth / 50; 
-                tickerEl.style.animationDuration = Math.max(25, duration) + "s";
-            }
-            
-            // التركيز على النقاط الأخيرة
-            if (focusGroup.getLayers().length > 0) {
-                geoMapInstance.fitBounds(focusGroup.getBounds(), { padding: [50, 50], maxZoom: 5 });
-            }
         }
-    });
-}
-
-// تعديل الدالة الحالية للموقع لتقوم بتشغيل الخريطة عند الضغط على زر القائمة
-const originalSwitchSection = switchSection;
-switchSection = function(sectionId, btn, sectionName) {
-    // إخفاء حاوية الخريطة تماماً لمنعها من تغطية الشاشة
-    const mapSection = document.getElementById('giomap');
-    if (mapSection) mapSection.style.display = 'none';
-    
-    // تشغيل التبديل العادي للأقسام
-    originalSwitchSection(sectionId, btn, sectionName);
-    
-    // إذا كان القسم المطلوب هو الخريطة، أظهرها وقم بتحديث أبعادها
-    if (sectionId === 'giomap') {
-        if (mapSection) mapSection.style.display = 'block';
-        initGeoMap();
-        setTimeout(() => {
-            if (geoMapInstance) geoMapInstance.invalidateSize();
-        }, 250);
-    }
-}
-
-// 2. تحديث دالة تبويب الأخبار (أخبار ليبيا / الدولية) لتجبر الخريطة على الاختفاء أيضاً
-const originalSwitchNewsTab = switchNewsTab;
-switchNewsTab = function(mode, sectionName) {
-    // إخفاء الخريطة فوراً عند العودة للأخبار
-    const mapSection = document.getElementById('giomap');
-    if (mapSection) mapSection.style.display = 'none';
-    
-    // تشغيل دالة تبديل الأخبار الأصلية بكفاءة
-    originalSwitchNewsTab(mode, sectionName);
-
-    // إغلاق القائمة الجانبية تلقائياً عند النقر في أي مكان خارجها
-document.addEventListener('click', function(event) {
-    const navMenu = document.getElementById('navMenu');
-    const menuToggle = document.querySelector('.menu-toggle');
-
-    // التحقق مما إذا كانت القائمة مفتوحة حالياً
-    if (navMenu.classList.contains('open')) {
-        /* 
-           إذا كانت النقرة خارج صندوق القائمة (navMenu) 
-           وفي نفس الوقت خارج زر فتح القائمة (menuToggle) ومشتقاته
-        */
-        if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
-            navMenu.classList.remove('open'); // إغلاق القائمة بسحب الكلاس
-        }
-    }
-});
-}
     </script>
-
-
-<!-- قسم الخريطة الجيوسياسية المطوّر ليملأ كامل الشاشة طولاً وعرضاً -->
-<<!-- قسم الخريطة الجيوسياسية - تم تعديل الـ top والـ height لظهور الشريط الإخباري كاملاً -->
-<div id="giomap" class="page-section" style="display: none; position: fixed; top: 165px; left: 0; width: 100vw; height: calc(100vh - 135px); z-index: 998; background: #0d1117; box-sizing: border-box; padding: 0; margin: 0;">
-    <div style="width: 100%; height: 100%; display: flex; flex-direction: column; border-right: 5px solid var(--gold); box-sizing: border-box;">
-        
-        <!-- الشريط الإخباري الخاص بالخريطة - ظاهر الآن ومحمي تماماً من الاختفاء -->
-        <div id="map-news-ticker" style="width: calc(100% - 20px); height: 40px; background: rgba(22, 27, 34, 0.95); border-bottom: 1px solid var(--border); display: flex; align-items: center; overflow: hidden; white-space: nowrap; margin: 10px auto; border-radius: 6px; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
-            <div id="map-ticker-content" style="display: inline-block; white-space: nowrap; padding-right: 100%; animation: map-ticker-move linear infinite; will-change: transform; color: #fff;">
-                جاري جلب أحدث البيانات الجيوسياسية...
-            </div>
-        </div>
-
-        <!-- حاوية الخريطة التفاعلية -->
-        <div id="leaflet-map" style="flex-grow: 1; width: 100%; background: #0d1117;"></div>
-    </div>
-</div>
-
-
-
 </body>
 </html>
